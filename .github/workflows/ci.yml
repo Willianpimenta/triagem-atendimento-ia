@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: triagem
+          POSTGRES_PASSWORD: triagem
+          POSTGRES_DB: triagem
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U triagem" --health-interval 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: testes
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sobe tudo com um comando
+        run: docker compose up -d --build --wait
+      - name: Uma mensagem passa pelo sistema inteiro
+        run: |
+          curl -fsS localhost:3333/saude
+          curl -fsS localhost:3333/api/mensagens -H 'Content-Type: application/json' \
+            -d '{"cliente":"CI","texto":"O rastreio não atualiza e a entrega está atrasada"}' \
+            | jq -e '.status == "encaminhada" and .departamento == "Logística"'
+          curl -fsS localhost:3333/ | grep -q 'Triagem'
+      - if: failure()
+        run: docker compose logs
