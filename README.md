@@ -140,4 +140,4 @@ TypeScript, Node.js 22, Express 5, PostgreSQL 16, Zod 4, React 19, Vite, Vitest,
 
 ---
 
-Primeiro de três projetos inspirados no vídeo [3 Projetos Que Eu Gostaria de Ver no GitHub de um Júnior](https://www.youtube.com/watch?v=WrtiYlSzXuI), do Loid Padre. Feito por [Willian Pimenta](https://www.linkedin.com/in/willian-rodrigues-dev). Licença MIT.
+Feito por [Willian Pimenta](https://www.linkedin.com/in/willian-rodrigues-dev).
