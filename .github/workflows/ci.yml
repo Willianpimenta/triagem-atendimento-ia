@@ -15,7 +15,7 @@ jobs:
           POSTGRES_USER: triagem
           POSTGRES_PASSWORD: triagem
           POSTGRES_DB: triagem
-        ports: ["5432:5432"]
+        ports: ["5433:5432"]
         options: --health-cmd "pg_isready -U triagem" --health-interval 3s --health-retries 10
     steps:
       - uses: actions/checkout@v4
@@ -42,5 +42,7 @@ jobs:
             -d '{"cliente":"CI","texto":"O rastreio não atualiza e a entrega está atrasada"}' \
             | jq -e '.status == "encaminhada" and .departamento == "Logística"'
           curl -fsS localhost:3333/ | grep -q 'Triagem'
+      - name: Dados de exemplo
+        run: docker compose exec -T api node dist/scripts/seed.js
       - if: failure()
         run: docker compose logs

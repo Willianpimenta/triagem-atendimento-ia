@@ -51,6 +51,8 @@ O classificador é uma interface com três implementações. Trocar é mudar uma
 git clone https://github.com/Willianpimenta/triagem-atendimento-ia
 cd triagem-atendimento-ia
 docker compose up --build
+# em outro terminal, para começar com dados de exemplo:
+docker compose exec api node dist/scripts/seed.js
 ```
 
 Painel em <http://localhost:3333> e documentação da API em <http://localhost:3333/docs>. O padrão é o classificador por regras, então não precisa de chave nenhuma.

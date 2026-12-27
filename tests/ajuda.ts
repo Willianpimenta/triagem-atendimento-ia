@@ -30,7 +30,7 @@ export class ClassificadorFalso implements Classificador {
 
 /** Cria um banco limpo só para o arquivo de teste. */
 export async function bancoDeTeste(nome: string) {
-  const base = process.env.TEST_DATABASE_URL ?? 'postgres://triagem:triagem@localhost:5432/triagem';
+  const base = process.env.TEST_DATABASE_URL ?? 'postgres://triagem:triagem@localhost:5433/triagem';
   const admin = new pg.Client({ connectionString: base });
   await admin.connect();
   await admin.query(`DROP DATABASE IF EXISTS ${nome} WITH (FORCE)`);
