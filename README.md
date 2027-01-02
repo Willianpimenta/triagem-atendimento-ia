@@ -84,21 +84,23 @@ npm test          # precisa do banco no ar
 
 `npm run eval` passa as 60 mensagens de [`eval/mensagens.json`](eval/mensagens.json) pelo mesmo caminho da produção e gera um relatório.
 
-Resultado da linha de base por regras:
+Resultado das regras e de um modelo pequeno rodando localmente:
 
-| Medida | `regras` |
-|---|---|
-| Categoria certa | 37 de 60 (62%) |
-| Urgência certa | 48 de 60 (80%) |
-| Encaminhadas sem ajuda humana | 17 de 60 (28%) |
-| **Categoria certa entre as encaminhadas** | **16 de 17 (94%)** |
-| **Casos sensíveis que chegaram a uma pessoa** | **7 de 7 (100%)** |
+| Medida | `regras` | `ollama` (qwen2.5:3b) |
+|---|---|---|
+| Categoria certa | 37 de 60 (62%) | 43 de 60 (72%) |
+| Urgência certa | 48 de 60 (80%) | 30 de 60 (50%) |
+| Encaminhadas sem ajuda humana | 17 de 60 (28%) | 21 de 60 (35%) |
+| **Categoria certa entre as encaminhadas** | **16 de 17 (94%)** | **19 de 21 (90%)** |
+| **Casos sensíveis que chegaram a uma pessoa** | **7 de 7 (100%)** | **7 de 7 (100%)** |
 
-As regras erram bastante no geral, mas quando não têm certeza elas pedem ajuda, e por isso quase tudo que é encaminhado vai para o lugar certo. O que se espera de um modelo de linguagem é subir a terceira linha sem derrubar as duas últimas. Para medir:
+O modelo entende melhor o assunto e encaminha um pouco mais sozinho, mas erra muito mais a urgência. Nenhum dos dois vence em tudo. Uma combinação a testar é o modelo na categoria e as regras na urgência. Os relatórios estão em [`eval/resultado-regras.md`](eval/resultado-regras.md) e [`eval/resultado-ollama-qwen2.5-3b.md`](eval/resultado-ollama-qwen2.5-3b.md).
+
+O modelo rodou só em CPU (4 núcleos), a cerca de 10 a 14 segundos por mensagem, com `TEMPO_LIMITE_IA_MS=120000` no lugar do padrão de 20000. O classificador `claude` ainda não foi medido. Para repetir ou medir outro:
 
 ```bash
+CLASSIFICADOR=ollama TEMPO_LIMITE_IA_MS=120000 npm run eval
 CLASSIFICADOR=claude npm run eval
-CLASSIFICADOR=ollama npm run eval
 ```
 
 As mensagens são inventadas e o conjunto é pequeno, então os números servem para comparar classificadores entre si, não para prometer resultado em produção.
